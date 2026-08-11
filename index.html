@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerPath | Explore All Careers & Resources</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo">CareerPath</div>
+
+      <div class="nav-controls d-flex gap-2">
+        <button id="theme-toggle-btn" class="btn-control" onclick="toggleTheme()">🌙 Dark</button>
+        <button id="lang-toggle-btn" class="btn-control" onclick="toggleLanguage()">🌐 AR</button>
+      </div>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" onclick="showSection('home')" data-lang-key="navHome">Home</a></li>
+        <li><a href="#" onclick="showSection('jobs-page')" data-lang-key="navJobs">All Jobs</a></li>
+        <li><a href="#about" onclick="showSection('home')" data-lang-key="navAbout">About Us</a></li>
+        <li><a href="#contact" onclick="showSection('home')" data-lang-key="navContact">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Home Page -->
+    <div id="home" class="page active-page">
+      <header class="hero">
+        <div class="hero-content">
+          <h1 data-lang-key="heroTitle">Find Your Perfect Career Path</h1>
+          <p data-lang-key="heroSub">
+            Discover interactive roadmaps, skills, and top resources.
+          </p>
+          <button class="btn-primary" onclick="showSection('jobs-page')" data-lang-key="exploreBtn">
+            Explore Career Paths
+          </button>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+            alt="Career Planning"
+          />
+        </div>
+      </header>
+
+      <!-- About Section -->
+      <section id="about" class="section">
+        <div class="about-container">
+          <div class="about-text">
+            <h2 data-lang-key="aboutTitle">About CareerPath</h2>
+            <p class="about-lead" data-lang-key="aboutLead">
+              Empowering students and job seekers worldwide to discover their
+              true passion and excel in the modern job market.
+            </p>
+            <p data-lang-key="aboutDesc">
+              We provide a comprehensive framework covering every major
+              profession—from Human Medicine and Engineering to AI, Cyber
+              Security, and Digital Marketing. Our goal is to bridge the gap
+              between academic education and practical workplace demands.
+            </p>
+
+            <div class="about-features">
+              <div class="feature-item">
+                <h3 data-lang-key="feat1Title">🎯 Clear Roadmaps</h3>
+                <p data-lang-key="feat1Desc">
+                  Detailed breakdown of key topics, subjects, and skills
+                  required for each career.
+                </p>
+              </div>
+              <div class="feature-item">
+                <h3 data-lang-key="feat2Title">🎥 Curated Youtube Lecturers</h3>
+                <p data-lang-key="feat2Desc">
+                  Hand-picked top educational channels and expert instructors
+                  for every domain.
+                </p>
+              </div>
+              <div class="feature-item">
+                <h3 data-lang-key="feat3Title">📝 Skill Evaluation</h3>
+                <p data-lang-key="feat3Desc">
+                  Non-repeating diagnostic tests to accurately evaluate your
+                  readiness and knowledge.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://canva.link/2kh9meaazvtmqpi"
+              target="_blank"
+              class="btn-secondary presentation-btn"
+              data-lang-key="btnPresentation"
+            >
+              📊 View Our Presentation
+            </a>
+          </div>
+          <div class="about-gallery">
+            <img
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+              alt="About Us Team"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
+              alt="Learning Environment"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Jobs Section -->
+    <div id="jobs-page" class="page">
+      <section class="section">
+        <h2 data-lang-key="jobsTitle">Explore All Career Paths</h2>
+        <p class="subtitle" data-lang-key="jobsSubtitle">
+          Click on any career card to view study requirements, top YouTube
+          channels, and start your exam.
+        </p>
+
+        <div class="jobs-grid" id="jobs-container"></div>
+      </section>
+
+      <!-- Details Modal -->
+      <div id="job-details" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal('job-details')">&times;</span>
+          <h2 id="job-title">Job Title</h2>
+
+          <h3 data-lang-key="jobModalStudy">📚 What You Need To Study:</h3>
+          <ul id="job-study-list"></ul>
+
+          <h3 data-lang-key="jobModalResources">🎥 Recommended YouTube Channels & Lecturers:</h3>
+          <ul id="job-resources-list"></ul>
+
+          <button class="btn-primary" onclick="startExam()" data-lang-key="startExamBtn">
+            Start Exam (10 Questions)
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Modal -->
+      <div id="exam-modal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal('exam-modal')">&times;</span>
+          <h2 id="exam-job-title">Career Assessment Exam</h2>
+          <div id="quiz-container">
+            <div class="topics-tag" id="studied-topics-box">
+              <strong data-lang-key="subjectsCovered">Subjects Covered:</strong>
+              <span id="studied-topics-text"></span>
+            </div>
+            <p id="question-text" class="question-title">Loading question...</p>
+            <div id="options-container" class="options-grid"></div>
+
+            <div class="quiz-footer d-flex justify-content-between align-items-center mt-4">
+              <span id="question-count" class="fw-bold text-secondary">Question 1 of 5</span>
+              <div class="exam-actions">
+                <button
+                  id="next-btn"
+                  class="btn-primary"
+                  onclick="handleNextQuestion()"
+                  disabled
+                  data-lang-key="nextBtn"
+                >
+                  Next Question ➡️
+                </button>
+                <button
+                  id="submit-btn"
+                  class="btn-secondary hidden"
+                  onclick="handleExamSubmit()"
+                  disabled
+                  data-lang-key="submitBtn"
+                >
+                  Submit Exam 🚀
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="result-container" class="hidden text-center">
+            <h2 data-lang-key="evalResultTitle">Your Evaluation Result</h2>
+            <p id="result-score" class="fs-4 font-bold my-3"></p>
+            <div id="result-advice" class="advice-box"></div>
+            <button
+              class="btn-primary mt-3"
+              onclick="
+                showSection('jobs-page');
+                closeModal('exam-modal');
+              "
+              data-lang-key="backToJobsBtn"
+            >
+              Back to All Jobs
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section px-md-5 py-5">
+      <div class="container-fluid">
+        <div class="section-title-container mb-5">
+          <h2 class="section-title fw-bold text-white" data-lang-key="contactTitle">Contact Us</h2>
+          <div class="title-underline"></div>
+        </div>
+
+        <div class="row g-5 align-items-start mx-auto">
+          <div class="col-lg-5 text-start">
+            <h3 class="fw-bold text-white mb-3 fs-2" data-lang-key="contactSub">Get In Touch</h3>
+            <p class="text-warm-cream mb-4" style="line-height: 1.6" data-lang-key="contactDesc">
+              Have questions about career guidance, learning roadmaps, or
+              technical support? Drop us a line and our dedicated team will
+              assist you within hours.
+            </p>
+            <div class="d-flex flex-column gap-3 text-warm-cream">
+              <div data-lang-key="contactAddr">📍 Alexandria, El Manshia</div>
+              <div>✉️ support@careerpath.com</div>
+              <div>📞 +20 1234567890</div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form
+              class="contact-form-container"
+              onsubmit="
+                event.preventDefault();
+                alert('Message sent successfully!');
+              "
+            >
+              <div class="row g-3 mb-3">
+                <div class="col-md-6 text-start">
+                  <label class="form-label fw-bold text-white small" data-lang-key="labelName">Full Name</label>
+                  <input
+                    type="text"
+                    class="form-control custom-input"
+                    placeholder="John Doe"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 text-start">
+                  <label class="form-label fw-bold text-white small" data-lang-key="labelEmail">Email Address</label>
+                  <input
+                    type="email"
+                    class="form-control custom-input"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3 text-start">
+                <label class="form-label fw-bold text-white small" data-lang-key="labelSubject">Subject</label>
+                <input
+                  type="text"
+                  class="form-control custom-input"
+                  placeholder="Career Inquiry / Feedback"
+                  required
+                />
+              </div>
+              <div class="mb-4 text-start">
+                <label class="form-label fw-bold text-white small" data-lang-key="labelMessage">Your Message</label>
+                <textarea
+                  class="form-control custom-input"
+                  rows="4"
+                  placeholder="How can we help you?"
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-ice-water w-100 py-3 fw-bold"
+                data-lang-key="btnSend"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="newsletter" class="newsletter-section px-md-5 py-5">
+      <div class="container-fluid">
+        <div class="row align-items-center g-4 py-3">
+          <div class="col-lg-6 text-start">
+            <h2 class="fw-bold text-white mb-2 fs-1" data-lang-key="newsTitle">Stay Updated</h2>
+            <div class="title-underline mb-3"></div>
+            <p
+              class="text-warm-cream mb-0"
+              style="font-size: 1.1rem; line-height: 1.6"
+              data-lang-key="newsDesc"
+            >
+              Subscribe to our newsletter to receive direct updates about new
+              career roadmaps, latest job market trends, and educational
+              resources.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <form
+              class="d-flex flex-column flex-sm-row gap-3 justify-content-lg-end"
+              onsubmit="
+                event.preventDefault();
+                alert('Subscribed successfully!');
+              "
+            >
+              <div class="flex-grow-1" style="max-width: 100%">
+                <input
+                  type="email"
+                  class="form-control custom-input py-3 px-4"
+                  placeholder="Enter your email address"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-ice-water py-3 px-5 fw-bold text-nowrap"
+                data-lang-key="btnSubscribe"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+      <div class="container-fluid px-md-5">
+        <div class="row g-4 mx-auto">
+          <div class="col-sm-6 col-md-6 col-lg-4 text-start">
+            <h5 class="logo fw-extrabold text-white mb-3">CareerPath</h5>
+            <p
+              class="text-warm-cream"
+              style="line-height: 1.6; max-width: 320px"
+              data-lang-key="footerDesc"
+            >
+              Your modern destination to explore career paths, study resources,
+              and evaluate your professional skills.
+            </p>
+          </div>
+
+          <div class="col-6 col-sm-6 col-md-3 col-lg-2 text-start">
+            <h5 data-lang-key="quickLinks">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="#" onclick="showSection('home')" data-lang-key="navHome">Home</a></li>
+              <li>
+                <a href="#" onclick="showSection('jobs-page')" data-lang-key="navJobs">All Jobs</a>
+              </li>
+              <li>
+                <a href="#about" onclick="showSection('home')" data-lang-key="navAbout">About Us</a>
+              </li>
+              <li><a href="#contact" data-lang-key="navContact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-sm-6 col-md-3 col-lg-2 text-start">
+            <h5 data-lang-key="popTracks">Popular Tracks</h5>
+            <ul class="footer-links">
+              <li>
+                <a href="#" onclick="showSection('jobs-page')" data-lang-key="trackTech"
+                  >Technology & AI</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="showSection('jobs-page')" data-lang-key="trackMed"
+                  >Medicine & Healthcare</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="showSection('jobs-page')" data-lang-key="trackEng"
+                  >Engineering & Build</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-md-12 col-lg-4 col-xl-2 text-start">
+            <h5 data-lang-key="supportTitle">Support</h5>
+            <ul class="footer-links">
+              <li><a href="#contact" data-lang-key="navContact">Contact Us</a></li>
+              <li><a href="#" data-lang-key="faqTitle">FAQs</a></li>
+              <li><a href="#" data-lang-key="privacyTitle">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-top border-secondary border-opacity-25 pt-4 mt-4 text-center"
+        >
+          <p class="text-warm-cream mb-0 opacity-75" data-lang-key="copyright">
+            &copy; 2026 CareerPath. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
